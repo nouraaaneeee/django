@@ -1,0 +1,19 @@
+body {
+    background-color: #f7f9fc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.card {
+    border-radius: 12px;
+}
+.btn-primary {
+    background: linear-gradient(90deg, #4e54c8, #8f94fb);
+    border: none;
+}
+.btn-success {
+    background: linear-gradient(90deg, #56ab2f, #a8e063);
+    border: none;
+}
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}

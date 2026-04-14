@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Postuler{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-3">Postuler au stage</h3>
+                <p><strong>Stage:</strong> {{ internship.title }} - {{ internship.company }}</p>
+
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success">Envoyer la candidature</button>
+                    <a href="{% url 'internship_detail' internship.id %}" class="btn btn-outline-secondary ms-2">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

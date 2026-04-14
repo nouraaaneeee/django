@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Details du stage{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3>{{ internship.title }}</h3>
+        <p><strong>Entreprise :</strong> {{ internship.company }}</p>
+        <p><strong>Lieu :</strong> {{ internship.location }}</p>
+        <p><strong>Duree :</strong> {{ internship.duration }}</p>
+        <p><strong>Description :</strong></p>
+        <p>{{ internship.description }}</p>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'apply' internship.id %}" class="btn btn-success mt-3">Postuler</a>
+        {% else %}
+        <p class="mt-3">Vous devez <a href="{% url 'login' %}">vous connecter</a> pour postuler.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

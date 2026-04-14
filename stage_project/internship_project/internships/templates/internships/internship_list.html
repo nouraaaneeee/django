@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Offres de Stage{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">Liste des Offres de Stage</h2>
+<div class="row">
+    {% for internship in internships %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ internship.title }}</h5>
+                <p class="card-text"><strong>Entreprise :</strong> {{ internship.company }}</p>
+                <p class="card-text"><strong>Lieu :</strong> {{ internship.location }}</p>
+                <p class="card-text"><strong>Duree :</strong> {{ internship.duration }}</p>
+                <a href="{% url 'internship_detail' internship.id %}" class="btn btn-primary w-100 mt-2">Voir details</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">Aucune offre disponible pour le moment.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

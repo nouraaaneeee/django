@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Publier un stage{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{% url 'applications_list' %}" class="btn btn-outline-secondary">Voir les candidatures</a>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title mb-4 text-center">Publier un Stage</h3>
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100">Publier</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
